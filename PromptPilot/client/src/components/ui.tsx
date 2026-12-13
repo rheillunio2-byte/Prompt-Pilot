@@ -56,8 +56,10 @@ export function Panel({ title, description, actions, children, className = "", f
     <div className={flush ? "" : "panel-body"}>{children}</div>
   </section>;
 }
-export function EmptyState({ icon, title, text, children }: { icon?: ReactNode; title: string; text: string; children?: ReactNode }) {
-  return <div className="empty">{icon && <span className="empty-icon">{icon}</span>}<h3>{title}</h3><p>{text}</p>{children && <div className="empty-actions">{children}</div>}</div>;
+/** `level` is the heading level of the title: 2 when the empty state stands alone on a page, 3 (default) inside a panel. */
+export function EmptyState({ icon, title, text, children, level = 3 }: { icon?: ReactNode; title: string; text: string; children?: ReactNode; level?: 2 | 3 }) {
+  const Heading = level === 2 ? "h2" : "h3";
+  return <div className="empty">{icon && <span className="empty-icon">{icon}</span>}<Heading>{title}</Heading><p>{text}</p>{children && <div className="empty-actions">{children}</div>}</div>;
 }
 
 /* ---------- Overlays ---------- */
@@ -90,8 +92,8 @@ export function Dialog({ open, onClose, title, description, children, footer, si
   return createPortal(
     <div className="overlay" onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}>
       <div ref={ref} className={`dialog dialog-${size}`} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1}>
-        <header className="dialog-head"><div><h2>{title}</h2>{description && <p>{description}</p>}</div>
-          <IconButton label="Close" onClick={onClose}><X size={16} /></IconButton></header>
+        <div className="dialog-head"><div><h2>{title}</h2>{description && <p>{description}</p>}</div>
+          <IconButton label="Close" onClick={onClose}><X size={16} /></IconButton></div>
         <div className="dialog-body">{children}</div>
         {footer && <footer className="dialog-foot">{footer}</footer>}
       </div>

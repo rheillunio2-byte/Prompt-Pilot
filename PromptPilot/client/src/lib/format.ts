@@ -46,5 +46,6 @@ export function lineDiff(oldText: string, newText: string): { added: number; rem
   return { added: b.length - common, removed: a.length - common };
 }
 
-export const CATEGORIES = ["General", "Writing", "Programming", "Research", "Education", "Marketing", "Business", "Productivity", "Data Analysis"];
+export const CATEGORIES = ["General", "Writing", "Programming", "Research", "Education", "Marketing", "Business", "Productivity", "Data Analysis",
+  "Software Development", "Code Review", "Debugging", "Academic Writing", "Learning & Tutoring", "Content Creation", "Business Communication", "AI Image Generation"];
 export const initials = (name: string) => (name.trim()[0] || "P").toUpperCase();

@@ -1,438 +1,240 @@
-# 🚀 PromptPilot — AI Prompt Engineering Workspace
+# PromptPilot: AI Prompt Engineering Workspace
 
-![React](https://img.shields.io/badge/React-Frontend-61DAFB?logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-Type%20Safety-3178C6?logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-Build%20Tool-646CFF?logo=vite&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-Backend-339933?logo=nodedotjs&logoColor=white)
-![Gemini](https://img.shields.io/badge/Google%20Gemini-AI%20Integration-4285F4?logo=googlegemini&logoColor=white)
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-20.3%2B-339933?logo=nodedotjs&logoColor=white)
+![Providers](https://img.shields.io/badge/AI%20providers-Gemini%20%7C%20OpenAI%20%7C%20Claude%20%7C%20Groq%20%7C%20OpenRouter-4285F4)
+![Tests](https://img.shields.io/badge/tests-unit%20%2B%20API%20%2B%20browser-success)
 ![License](https://img.shields.io/badge/License-MIT-green)
-![Status](https://img.shields.io/badge/Project-In%20Development-orange)
 
-A **modern, all-in-one AI prompt engineering workspace** designed to help users create, organize, test, compare, and improve prompts across AI models.
+PromptPilot is a workspace for people who write prompts seriously. Keep a library of reusable prompts with `{{variables}}`, run them against real AI models, compare two approaches side by side, let a model suggest improvements you can review line by line, keep a version history, and look at analytics built only from what you actually ran.
 
-PromptPilot brings prompt management, AI experimentation, model comparisons, version tracking, and performance insights together in one organized environment.
-
-With its intuitive Flight Deck Navigation, interactive Playground, and Compare Lab, PromptPilot provides a centralized space for experimenting with prompts and discovering what works best.
-
----
-
-# 🖥️ Application Preview
+Your prompts, versions and experiment history are stored **in your browser**. API keys live on a small local server and never reach the browser.
 
 <table>
   <tr>
-    <td align="center">
-      <img src="images/Overview.PNG" width="400" alt="PromptPilot Overview">
-      <br>
-      <b>Workspace Overview</b>
-    </td>
-    <td align="center">
-      <img src="images/Library.PNG" width="400" alt="PromptPilot Prompt Library">
-      <br>
-      <b>Prompt Library</b>
-    </td>
+    <td align="center" colspan="2"><img src="images/overview.png" width="640" alt="Workspace overview"><br><b>Workspace Overview</b></td>
   </tr>
   <tr>
-    <td align="center">
-      <img src="images/Playground.PNG" width="400" alt="PromptPilot Playground">
-      <br>
-      <b>AI Playground</b>
-    </td>
-    <td align="center">
-      <img src="images/Compare Lab.PNG" width="400" alt="PromptPilot Compare Lab">
-      <br>
-      <b>Compare Lab</b>
-    </td>
+    <td align="center"><img src="images/library.png" width="440" alt="Prompt library with pinned prompt, collections and preview"><br><b>Prompt Library</b></td>
+    <td align="center"><img src="images/compare-lab.png" width="440" alt="Compare Lab with metrics table and verdict"><br><b>Compare Lab</b></td>
   </tr>
   <tr>
-    <td align="center">
-      <img src="images/Versions.PNG" width="400" alt="PromptPilot Versions">
-      <br>
-      <b>Version History</b>
-    </td>
-    <td align="center">
-      <img src="images/Templates.PNG" width="400" alt="PromptPilot Templates">
-      <br>
-      <b>Prompt Templates</b>
-    </td>
+    <td align="center"><img src="images/optimizer.png" width="440" alt="Prompt Optimizer with original and improved prompt"><br><b>Prompt Optimizer</b></td>
+    <td align="center"><img src="images/playground.png" width="440" alt="Playground showing settings used"><br><b>Playground</b></td>
   </tr>
   <tr>
-    <td align="center" colspan="2">
-      <img src="images/Analytics.PNG" width="400" alt="PromptPilot Analytics">
-      <br>
-      <b>Analytics Dashboard</b>
-    </td>
+    <td align="center"><img src="images/editor.png" width="440" alt="Editor with variables and notes"><br><b>Editor</b></td>
+    <td align="center"><img src="images/analytics.png" width="440" alt="Analytics with date range"><br><b>Analytics</b></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="images/versions.png" width="440" alt="Version history with a named version"><br><b>Versions</b></td>
+    <td align="center"><img src="images/templates.png" width="440" alt="Template library"><br><b>Templates</b></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="images/dark-theme.png" width="440" alt="Dark theme"><br><b>Dark theme</b></td>
+    <td align="center"><img src="images/mobile.png" width="150" alt="Phone layout"><br><b>Phone layout</b></td>
   </tr>
 </table>
 
----
-
-# 📌 Overview
-
-Writing effective AI prompts can be challenging, especially when users need to experiment with different instructions, organize multiple prompt versions, and compare generated outputs.
-
-Managing these experiments across separate tools can make the process disorganized and difficult to track.
-
-**PromptPilot was designed to bring these activities into one centralized workspace.**
-
-Users can create and manage reusable prompts, test them through an AI-powered Playground, compare different approaches using Compare Lab, and keep track of previous versions and experiments.
-
-The platform emphasizes an organized and efficient workflow, helping users refine their prompts through experimentation rather than relying on trial and error alone.
-
-PromptPilot is designed for students, developers, researchers, content creators, AI enthusiasts, and anyone who regularly works with generative AI tools.
+> The screenshots use **sample prompts, sample history and canned demo responses** (see `PromptPilot/e2e/screenshots.spec.ts`). Nothing in them came from a real model. In the app, every answer comes from the provider you configure, and a failed request is shown as a failure, never replaced by a made-up reply.
 
 ---
 
-# ✨ Features
+## Features
 
-- 🚀 **Workspace Overview** — Access important workspace information, recent activity, prompts, and experiments from one centralized dashboard.
-- 🧭 **Flight Deck Navigation** — Navigate through PromptPilot using a distinctive horizontal navigation system designed for efficient workflows.
-- 📚 **Prompt Library** — Create, organize, search, edit, favorite, and manage reusable AI prompts.
-- ✍️ **Prompt Editor** — Write and refine prompts with support for dynamic variables using the `{{variable}}` syntax.
-- 🧪 **AI Playground** — Test prompts using supported AI models and review their generated responses.
-- ⚖️ **Compare Lab** — Run two prompt approaches or model configurations side by side to compare their outputs.
-- 🔄 **Prompt Version History** — Keep track of previous prompt revisions and restore earlier versions.
-- 🧩 **Prompt Templates** — Explore reusable prompt templates for different tasks and workflows.
-- 📊 **Analytics Dashboard** — Review available experiment statistics, model usage, and execution information.
-- 🔤 **Dynamic Variables** — Replace prompt placeholders with custom values before running experiments.
-- 🤖 **Gemini Integration** — Connect to Google's Gemini API for AI-powered prompt execution.
-- ⏱️ **Execution Tracking** — Review available execution times and experiment results.
-- 📋 **Experiment History** — Keep track of previous testing sessions and generated outputs.
-- 📤 **Import and Export** — Back up and transfer supported workspace data.
-- ⌨️ **Command Palette** — Access important actions and navigation through a keyboard shortcut.
-- 💾 **Local Data Persistence** — Preserve supported workspace information through browser-based storage.
-- 🔐 **API Key Protection** — Keep Gemini API credentials on the backend instead of exposing them in frontend code.
-- 📱 **Responsive Interface** — Designed to provide a usable experience across desktop, tablet, and mobile screen sizes.
+**Library and editor**
+- Create, edit, duplicate, pin, favorite, archive and delete prompts. Search titles, descriptions, text and tags. Filter by category, tag and collection; sort by recent, title, category, most used or recently used. Long lists load 100 rows at a time.
+- Collections (a prompt can be in several), a description, tags, and a run count per prompt.
+- `{{variable}}` placeholders are detected as you type. Empty, malformed, unclosed or case-clashing variables are flagged, and each variable can carry a short description that appears as a hint when you fill it in.
+- Live preview with values filled in, word and character counts, unsaved-changes protection, and an optional **structure helper** (Role, Context, Instructions, Constraints, Output format, Examples) that you can ignore completely.
 
----
+**Running prompts**
+- **Playground:** choose a model, set temperature, top-p, max tokens and system instructions, and run. Every result shows the settings that were *actually* used, including anything a provider changed (for example Claude doesn't accept temperature and top-p together, and says so). Failed runs are recorded as failures.
+- **Compare Lab:** compare one prompt with two approaches, or two completely separate prompts (including two versions of the same prompt), each with its own model, settings and system instructions. See time, words, characters and token counts side by side, plus a line-by-line difference. Record your own verdict and 1–5 ratings and save the comparison to revisit later. PromptPilot never declares a winner from speed or length.
+- **Prompt Optimizer:** pick what to improve (clarity, structure, ambiguity, constraints, consistency, formatting, shorter, more detailed, or adapt to a task) and a model improves the prompt. You see the original and the improved prompt side by side with the changes explained, warnings if variables were dropped or added, and a line comparison. Nothing is applied until you choose: replace the original (the old text is kept as a version), save as new, or discard.
 
-# 🛠️ Technologies Used
+**Organization and history**
+- **Versions:** automatic version on every text change, plus named versions you save yourself. Compare any two versions line by line. Restoring never destroys the current text, which is saved as a version first.
+- **Templates:** 39 templates across 11 categories (software development, code review, debugging, research, academic writing, learning, data analysis, content creation, business communication, productivity, AI image prompts), each with a description, example uses and a description for every variable. Customize one before saving it to your library.
+- **Analytics:** executions, success and failure counts, model usage, average time, token counts (only where the provider reported them), top prompts and activity over time, filterable by date range. The page separates recorded values from calculated ones and lists what isn't available. Cost is never shown because PromptPilot has no verified pricing data.
 
-## Frontend Development
-
-- React
-- TypeScript
-- HTML5
-- CSS3
-- Vite
-- Lucide Icons
-
-## Backend Development
-
-- Node.js
-- Express.js
-- TypeScript
-
-## Artificial Intelligence Integration
-
-- Google Gemini API
-- Google Gen AI SDK
-
-## Development and Build Tools
-
-- npm
-- Vite
-- Git
-- GitHub
-- Visual Studio Code
-
-## Data Management
-
-- Browser Local Storage
-- JSON-based data import and export
-- Backend API communication
+**Workspace**
+- Data & backup: export a JSON backup, import and merge (with a preview and duplicate detection), or restore a backup over the whole workspace. Restoring first downloads your current workspace and keeps an undo copy in the browser.
+- Light, dark and match-system themes, a command palette (`Ctrl/Cmd+K`), keyboard shortcuts, and a responsive layout from phone to desktop.
 
 ---
 
-# 🚀 Installation and Setup
+## Quick start
 
-Follow these instructions to install and run PromptPilot locally.
+> **Working directory:** the application lives in the **`PromptPilot/`** folder inside this repository. Run every `npm` command from there.
 
-## Prerequisites
-
-Before installing the project, ensure that the following tools are available:
-
-- [Node.js](https://nodejs.org/)
-- npm, included with Node.js
-- [Git](https://git-scm.com/)
-- [Visual Studio Code](https://code.visualstudio.com/)
-- A modern web browser
-- A Google Gemini API key from [Google AI Studio](https://aistudio.google.com/app/apikey)
-
-## 1. Clone the Repository
+**Requirements:** [Node.js](https://nodejs.org/) **20.3 or newer** and npm. An API key for at least one AI provider is needed to run prompts. Everything else (library, editor, versions, templates, backups) works without one.
 
 ```bash
 git clone https://github.com/rheillunio2-byte/Prompt-Pilot.git
-```
-
-## 2. Navigate to the Project Folder
-
-```bash
-cd Prompt-Pilot
-```
-
-## 3. Open the Project in Visual Studio Code
-
-```bash
-code .
-```
-
-Alternatively, open Visual Studio Code manually and select the PromptPilot project folder.
-
-## 4. Install Dependencies
-
-```bash
+cd Prompt-Pilot/PromptPilot
 npm install
 ```
 
-If you are using Windows PowerShell and encounter an execution-policy error, use:
+On Windows PowerShell, if scripts are blocked, use `npm.cmd` in place of `npm`.
 
-```powershell
-npm.cmd install
+### Configure a provider
+
+```bash
+cp server/.env.example server/.env      # Windows: copy server\.env.example server\.env
 ```
 
-## 5. Configure Environment Variables
-
-Locate the backend environment example file:
-
-```text
-server/.env.example
-```
-
-Create a new file named `.env` inside the `server` directory.
-
-Your configuration should follow this format:
+Open `server/.env` and set the key for the provider(s) you want. You don't need all of them:
 
 ```env
-GEMINI_API_KEY=your_gemini_api_key_here
-GEMINI_MODEL=gemini-2.5-flash
-PORT=3001
-CLIENT_ORIGIN=http://localhost:5173
+GEMINI_API_KEY=your_key_here
 ```
 
-Replace `your_gemini_api_key_here` with your own API key generated through Google AI Studio.
-
-**Important Security Notes:**
-
-- Never share your API key publicly.
-- Never commit your `.env` file to GitHub.
-- Do not place API keys inside frontend source code.
-- Keep your credentials on the backend.
-
-## 6. Run PromptPilot Locally
-
-Start the development environment:
+### Run
 
 ```bash
 npm run dev
 ```
 
-Alternatively, on Windows PowerShell:
+Open **http://localhost:5173**. The API runs on `http://localhost:3001` and is only reachable from your own computer.
 
-```powershell
-npm.cmd run dev
+To run the built app instead of the development servers:
+
+```bash
+npm run build
+npm start          # client on http://localhost:4173, API on http://localhost:3001
 ```
 
-## 7. Open PromptPilot in Your Browser
-
-Once the development servers have started, access the application at:
-
-```text
-http://localhost:5173/
-```
-
-The backend API runs at:
-
-```text
-http://localhost:3001/
-```
-
-**Note:** Gemini-powered features require a valid API key and an available API quota. Additional configuration may be required depending on the environment.
+Check the status pill in the top bar: it shows whether a provider is configured. A model whose provider has no key is listed as **"(key missing)"** and can't be selected.
 
 ---
 
-# 📖 How to Use PromptPilot
+## AI providers
 
-## 1. Overview
+PromptPilot talks to providers through a small adapter interface, so a provider is either properly connected or clearly shown as not configured. Keys are read only by the server from `server/.env`.
 
-The Overview page provides a centralized workspace where users can review their prompts, recent experiments, and available productivity tools.
+| Provider | Key variable | Built-in models |
+| --- | --- | --- |
+| Google Gemini | `GEMINI_API_KEY` | `gemini-2.5-flash`, `gemini-2.5-pro` |
+| OpenAI | `OPENAI_API_KEY` | `gpt-4o-mini`, `gpt-4o` |
+| Anthropic Claude | `ANTHROPIC_API_KEY` | `claude-sonnet-5-5`, `claude-haiku-5-5` |
+| Groq | `GROQ_API_KEY` | `llama-3.3-70b-versatile`, `llama-3.1-8b-instant` |
+| OpenRouter | `OPENROUTER_API_KEY` | `openai/gpt-4o-mini`, `meta-llama/llama-3.3-70b-instruct` |
 
-Use it to quickly access important sections and continue previous work.
-
-## 2. Prompt Library
-
-The Prompt Library allows users to create and organize reusable prompts.
-
-You can:
-
-- Create new prompts.
-- Edit existing prompts.
-- Search and organize your collection.
-- Mark frequently used prompts as favorites.
-- Manage prompt information.
-- Export and import supported workspace data.
-
-## 3. Playground
-
-The Playground provides an environment for testing prompts using supported AI models.
-
-A typical workflow includes:
-
-1. Select or write a prompt.
-2. Enter the required variable values.
-3. Choose an available AI model.
-4. Execute the prompt.
-5. Review the generated response.
-6. Save or reuse the experiment when supported.
-
-## 4. Compare Lab
-
-Compare Lab allows users to evaluate two prompt approaches side by side.
-
-You can experiment with different instructions, prompt variations, or supported model configurations.
-
-Review the generated outputs and available execution information to determine which approach best meets your requirements.
-
-## 5. Versions
-
-The Versions section keeps track of available prompt revisions.
-
-Use it to review previous versions and restore an earlier prompt when necessary.
-
-## 6. Templates
-
-The Templates section provides reusable prompt structures for different tasks.
-
-Templates can help users get started faster without writing every prompt from scratch.
-
-## 7. Analytics
-
-The Analytics section presents available information about prompt experimentation and workspace activity.
-
-Use it to review experiment statistics, model usage, and execution information based on recorded data.
+Provider model catalogues change often, so the built-in lists are only a starting point. Replace any list without touching code, for example `OPENAI_MODELS=gpt-4o-mini|GPT-4o mini,gpt-4o` or `GEMINI_MODELS=...`. `GEMINI_MODEL=<id>` still works and makes one Gemini model the default. Use `<PROVIDER>_BASE_URL` to route a provider through a proxy or a compatible gateway. See [`server/.env.example`](PromptPilot/server/.env.example) for every setting.
 
 ---
 
-# 🔤 Working with Prompt Variables
+## Using PromptPilot
 
-PromptPilot supports dynamic prompt variables using double curly braces.
+| Shortcut | Action |
+| --- | --- |
+| `Ctrl/Cmd` + `K` | Command palette (pages, prompts, templates, theme, data and backup) |
+| `N` | New prompt |
+| `?` | List all shortcuts |
+| `Ctrl/Cmd` + `S` | Save the prompt you're editing |
+| `Ctrl/Cmd` + `Enter` | Run in Playground or Compare Lab, or open the prompt you're editing in Playground |
+| `G` then `O` `L` `V` `T` `I` `P` `C` `A` | Go to Overview, Library, Versions, Templates, Optimizer, Playground, Compare Lab, Analytics |
 
-Example:
+Variables use double braces and are filled in before running:
 
 ```text
-Write a {{content_type}} about {{topic}}.
-
-The target audience is {{audience}}.
-Use a {{tone}} tone and keep the response
-within {{word_count}} words.
+Write a {{content_type}} about {{topic}} for {{audience}}, in a {{tone}} tone.
 ```
-
-Before executing the prompt, provide values for the detected variables.
-
-For example:
-
-| Variable | Value |
-|---|---|
-| content_type | Blog article |
-| topic | Artificial Intelligence |
-| audience | College students |
-| tone | Conversational |
-| word_count | 500 |
-
-The application uses these values to prepare the prompt for execution.
 
 ---
 
-# 📂 Project Structure
+## Your data and privacy
+
+- Prompts, versions, experiments, comparisons and collections are stored in your browser's `localStorage`. **There is no cloud sync and no account.** Clearing site data or switching browsers loses the workspace unless you have exported a backup. The **Data & backup** dialog shows what's stored, how much space it uses, and when you last exported.
+- Nothing is uploaded automatically. A prompt leaves your computer only when you run it (Playground, Compare Lab, Optimizer): it goes to your PromptPilot server, which forwards it to the provider you selected.
+- Browser storage is limited (roughly 5 MB). The latest 100 executions plus any you save are kept.
+- Formats are versioned. Older data is upgraded in place the first time a newer version opens it, and a raw copy of what was there is kept first. A workspace saved by a *newer* version opens read-only so it can't be overwritten.
+
+---
+
+## Architecture
+
+```text
+Browser (React, TypeScript, Vite)               Local API (Express, TypeScript)
+  pages, components, lib/                         POST /api/generate   GET /api/status
+  localStorage workspace  ───────────────►        validation, rate limits, timeouts
+  never sees an API key       /api (proxy)        provider adapters ──► Gemini · OpenAI · Claude · Groq · OpenRouter
+```
 
 ```text
 Prompt-Pilot/
-│
-├── client/
-│   ├── public/
-│   │   └── images/
-│   │       ├── Analytics.PNG
-│   │       ├── Compare Lab.PNG
-│   │       ├── Library.PNG
-│   │       ├── Overview.PNG
-│   │       ├── Playground.PNG
-│   │       ├── Templates.PNG
-│   │       └── Versions.PNG
-│   │
-│   └── src/
-│
-├── server/
-│   ├── src/
-│   ├── .env.example
-│   └── package.json
-│
-├── .gitignore
-├── CONTRIBUTING.md
-├── LICENSE
-├── package.json
-└── README.md
+├── images/                         README screenshots
+├── CONTRIBUTING.md  LICENSE  README.md
+└── PromptPilot/                    the application: run npm commands here
+    ├── client/src/
+    │   ├── pages/                  Overview, Library, Editor, Playground, CompareLab,
+    │   │                           Optimizer, Versions, Templates, Analytics
+    │   ├── components/             ui kit, FlightDeck, CommandPalette, DataDialog, Collections, ...
+    │   └── lib/                    workspace state, storage, migrations, backup/import, analytics,
+    │                               optimizer, variables, diff, theme, templates (pure logic is unit tested)
+    ├── server/src/
+    │   ├── providers/              adapter interface, Gemini, OpenAI-compatible, Anthropic, registry
+    │   ├── routes/ lib/            generate and status routes, validation, errors, rate limiting
+    ├── e2e/                        Playwright browser tests and a fake AI provider
+    ├── docs/ARCHITECTURE.md        details: data model, schema upgrades, API, how to add a provider
+    └── CHANGELOG.md
 ```
 
-*The project structure may vary depending on the current implementation.*
+More detail is in [`PromptPilot/docs/ARCHITECTURE.md`](PromptPilot/docs/ARCHITECTURE.md).
 
 ---
 
-# ⚠️ Important Notes
+## Testing
 
-- PromptPilot is an AI prompt engineering workspace and requires a valid API configuration for Gemini-powered functionality.
-- API availability, usage limits, and pricing are subject to Google's current Gemini API policies.
-- API keys must remain private and should only be configured through backend environment variables.
-- Prompt and experiment persistence depends on the application's implemented storage mechanisms.
-- Some advanced features and integrations may require additional development.
-- Experiment results may vary depending on the selected model, prompt instructions, and generation settings.
-- Analytics should be interpreted according to the data actually recorded by the application.
+Run from `PromptPilot/`:
 
----
+| Command | What it does |
+| --- | --- |
+| `npm run typecheck` | Strict TypeScript check of client and server |
+| `npm test` | Unit and API tests (Vitest): variables, storage and upgrades, import/export and duplicate detection, analytics, versions, optimizer parsing, validation, provider error handling and request building, rate limiting |
+| `npm run test:e2e` | Browser tests (Playwright) of the real built app against a fake AI provider: workspace upgrade, import/restore/undo, Playground, Compare Lab, Optimizer, versions, templates, analytics ranges, themes, accessibility scans (axe-core, light and dark), keyboard behavior, and phone/tablet layouts |
+| `npm run test:all` | Both of the above |
+| `npm run screenshots` | Regenerates the README images |
 
-# 🔮 Future Improvements
-
-Potential future enhancements include:
-
-- 🤖 Additional AI provider integrations, including OpenAI, Anthropic Claude, Groq, and OpenRouter.
-- 📈 Advanced prompt quality evaluation and scoring.
-- 🧠 AI-assisted prompt optimization.
-- 🧪 Custom evaluation datasets.
-- 📊 More detailed experiment analytics.
-- ☁️ Cloud synchronization and backup.
-- 👥 User accounts and collaborative workspaces.
-- 🔐 Secure authentication and user management.
-- 🗂️ Advanced prompt organization and tagging.
-- 📤 Additional import and export formats.
-- 🔌 Custom API provider configurations.
-- 🏆 Prompt performance benchmarking.
-
-These are potential improvements and may not be available in the current version.
+Before the first browser run: `npm run build` and `npx playwright install chromium`. The browser tests use private ports, fake credentials and a fake provider, so they never reach a real provider or touch a running dev server.
 
 ---
 
-# 🤝 Contributing
+## Security notes
 
-Contributions, suggestions, bug reports, and documentation improvements are welcome.
-
-Please read [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines on setting up the development environment, following coding standards, reporting bugs, and submitting pull requests.
-
----
-
-# 📄 License
-
-PromptPilot is distributed under the **MIT License**.
-
-See the [MIT License](https://github.com/rheillunio2-byte/Prompt-Pilot?tab=MIT-1-ov-file) for details.
+- **Keys stay on the server.** They're read from `server/.env` (which `.gitignore` excludes) and never appear in client code, responses, or logs. Request logging records only provider, model, status and duration, never prompt text.
+- **The API has no login.** It listens on `127.0.0.1` only, and the client dev server isn't exposed to your network either. Anyone who can reach the API can spend your provider quota, so if you set `HOST=0.0.0.0` or deploy it anywhere shared, put authentication in front of it. The server warns when it's reachable from other machines.
+- Requests are size-limited and validated, provider calls time out, upstream error text is never forwarded to the browser, and `/api` is rate limited (`RATE_LIMIT_PER_MINUTE`, `API_RATE_LIMIT_PER_MINUTE`).
+- Imported files are validated item by item, size-limited, and never executed or rendered as HTML.
 
 ---
 
-# 👨‍💻 Developer
+## Current limitations
 
-**Rheil Evans T. Lunio**
-
-GitHub: [@rheillunio2-byte](https://github.com/rheillunio2-byte)
-
-Repository: [PromptPilot](https://github.com/rheillunio2-byte/Prompt-Pilot)
+- **Local storage only.** No sync, accounts or sharing. Heavy use can reach the browser's storage limit.
+- **Provider adapters are not verified against live services.** The Gemini, OpenAI, Anthropic, Groq and OpenRouter adapters are tested against simulated servers that follow each provider's documented API (and the Gemini one only through the shared route and registry tests, not a dedicated one). A model name that has changed or a provider-specific restriction can still surface as an error on your first real call. The built-in model lists may be out of date; override them in `server/.env`.
+- **Some models reject some settings** (for example temperature on certain reasoning models). That is reported as a provider error, not silently changed.
+- **No cost estimates.** PromptPilot has no verified pricing data. Token counts appear only when a provider reports them.
+- **Text generation only.** The AI-image templates write prompts for image tools; PromptPilot doesn't generate images.
+- **Optimizer quality depends on the model you choose.** Always review the result; the changes it lists are the model's own description of its edits.
+- **Accessibility** has been checked with automated scans and keyboard tests, not with a screen reader.
+- Browser tests run on Chromium only.
 
 ---
 
-**PromptPilot — Write better prompts. Test different models. Find what works.**
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](./CONTRIBUTING.md) for setup, coding standards and the pull request checklist.
+
+## License
+
+MIT. See [LICENSE](./LICENSE).
+
+## Developer
+
+**Rheil Evans T. Lunio** · GitHub: [@rheillunio2-byte](https://github.com/rheillunio2-byte) · [Repository](https://github.com/rheillunio2-byte/Prompt-Pilot)
+
+**PromptPilot: write better prompts, test them on real models, and find what works.**

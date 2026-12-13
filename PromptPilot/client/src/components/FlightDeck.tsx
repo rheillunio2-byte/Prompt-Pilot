@@ -1,11 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import {
-  BookOpen, ChevronDown, Command, Database, Download, FlaskConical, Gauge, History, Keyboard, Layers3,
-  LayoutDashboard, Plus, Search, Terminal, Trash2, Upload, User
+  BookOpen, ChevronDown, Command, Database, Palette, Download, FlaskConical, Gauge, History, Keyboard, Layers3,
+  LayoutDashboard, Plus, Search, Sparkles, Terminal, Trash2, Upload, User
 } from "lucide-react";
 import { useApp, type RouteName } from "../lib/app";
 import { useWorkspace } from "../lib/workspace";
 import { useImporter } from "../lib/importer";
+import { THEME_LABEL, setThemePref, useThemePref, type ThemePref } from "../lib/theme";
 import { initials } from "../lib/format";
 import { Button, Input, Kbd, Menu, Popover, Skeleton, modKey, useConfirm, useToast } from "./ui";
 
@@ -16,6 +17,7 @@ export const NAV: { group?: string; items: { name: RouteName; label: string; ico
     { name: "versions", label: "Versions", icon: <History size={15} />, keys: "g v" },
     { name: "templates", label: "Templates", icon: <Layers3 size={15} />, keys: "g t" }] },
   { group: "Experiments", items: [
+    { name: "optimize", label: "Optimizer", icon: <Sparkles size={15} />, keys: "g i" },
     { name: "playground", label: "Playground", icon: <Terminal size={15} />, keys: "g p" },
     { name: "compare", label: "Compare Lab", icon: <FlaskConical size={15} />, keys: "g c" },
     { name: "analytics", label: "Analytics", icon: <Gauge size={15} />, keys: "g a" }] }
@@ -46,8 +48,14 @@ function ProviderStatus() {
   </Popover>;
 }
 
+/** Horizontal position of a tab inside the scrolling track. offsetLeft is relative to the tab's group wrapper, not the track, so it can't be used here. */
+const leftInTrack = (el: HTMLElement) => {
+  const track = el.closest(".deck-track");
+  return track ? el.getBoundingClientRect().left - track.getBoundingClientRect().left : el.offsetLeft;
+};
+
 export function FlightDeck() {
-  const app = useApp(); const ws = useWorkspace(); const toast = useToast(); const confirm = useConfirm(); const importer = useImporter();
+  const app = useApp(); const ws = useWorkspace(); const toast = useToast(); const confirm = useConfirm(); const importer = useImporter(); const theme = useThemePref();
   const active: RouteName = app.route.name === "editor" ? "library" : app.route.name;
 
   const scroller = useRef<HTMLDivElement>(null);
@@ -56,7 +64,7 @@ export function FlightDeck() {
   const measure = () => {
     const el = buttons.current[active], box = scroller.current;
     if (!el || !box) return;
-    setInd(prev => ({ left: el.offsetLeft, width: el.offsetWidth, ready: prev.ready || prev.width > 0 }));
+    setInd(prev => ({ left: leftInTrack(el), width: el.offsetWidth, ready: prev.ready || prev.width > 0 }));
   };
   useLayoutEffect(measure, [active]);
   useEffect(() => {
@@ -69,7 +77,7 @@ export function FlightDeck() {
     const el = buttons.current[active], box = scroller.current;
     if (el && box && box.scrollWidth > box.clientWidth) {
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      box.scrollTo({ left: el.offsetLeft - (box.clientWidth - el.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
+      box.scrollTo({ left: leftInTrack(el) - (box.clientWidth - el.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
     }
   }, [active]);
 
@@ -94,12 +102,13 @@ export function FlightDeck() {
           <div className="ws-actions"><Button size="sm" variant="primary" onClick={() => { ws.setWorkspaceName(nameDraft); close(); }}>Rename</Button></div>
           <p className="muted-text"><Database size={13} /> This workspace is stored in this browser only. Use backups to move it between devices.</p>
           <div className="ws-links">
+            <button onClick={() => { close(); app.openData(); }}><Database size={14} />Data &amp; backup</button>
             <button onClick={() => { close(); ws.exportBackup(); }}><Download size={14} />Export backup</button>
             <button onClick={() => { close(); importer.pick(); }}><Upload size={14} />Import backup</button>
           </div>
         </div>}
       </Popover>
-      <button type="button" className="search-trigger" onClick={app.openPalette} aria-label="Search or run a command">
+      <button type="button" className="search-trigger" onClick={app.openPalette}>
         <Search size={14} /><span>Search prompts or run a command</span><span className="kbd-group"><Kbd>{modKey}</Kbd><Kbd>K</Kbd></span></button>
       <div className="commandbar-end">
         <button type="button" className="icon-btn search-icon" aria-label="Search" onClick={app.openPalette}><Search size={16} /></button>
@@ -109,6 +118,9 @@ export function FlightDeck() {
             { label: "Keyboard shortcuts", icon: <Keyboard size={14} />, shortcut: "?", onSelect: app.openShortcuts },
             { label: "Command palette", icon: <Command size={14} />, shortcut: `${modKey} K`, onSelect: app.openPalette },
             "separator",
+            ...(["light", "dark", "system"] as ThemePref[]).map(t => ({ label: `${THEME_LABEL[t]} theme`, icon: <Palette size={14} />, shortcut: theme === t ? "Active" : undefined, onSelect: () => setThemePref(t) })),
+            "separator",
+            { label: "Data & backup…", icon: <Database size={14} />, onSelect: app.openData },
             { label: "Export backup", icon: <Download size={14} />, onSelect: ws.exportBackup },
             { label: "Import backup", icon: <Upload size={14} />, onSelect: importer.pick },
             "separator",

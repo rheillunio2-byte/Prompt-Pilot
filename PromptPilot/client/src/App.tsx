@@ -8,6 +8,7 @@ import type { ApiStatus, ModelInfo } from "./types";
 import { ConfirmProvider, Dialog, Kbd, ToastProvider, useConfirm } from "./components/ui";
 import { FlightDeck, NAV } from "./components/FlightDeck";
 import { CommandPalette } from "./components/CommandPalette";
+import { DataDialog } from "./components/DataDialog";
 import Overview from "./pages/Overview";
 import Library from "./pages/Library";
 import Editor from "./pages/Editor";
@@ -16,11 +17,12 @@ import CompareLab from "./pages/CompareLab";
 import Versions from "./pages/Versions";
 import Templates from "./pages/Templates";
 import Analytics from "./pages/Analytics";
+import Optimizer from "./pages/Optimizer";
 
 const SHORTCUTS: [string, string[]][] = [
   ["Open the command palette", [modKey, "K"]], ["Create a prompt", ["N"]], ["Show this list", ["?"]],
-  ["Save the prompt you're editing", [modKey, "S"]], ["Run in Playground or Compare Lab", [modKey, "↵"]],
-  ["Go to Overview, Library, Versions", ["G", "O / L / V"]], ["Go to Templates, Playground, Compare, Analytics", ["G", "T / P / C / A"]]
+  ["Save the prompt you're editing", [modKey, "S"]], ["Run in Playground or Compare Lab, or open the prompt you're editing in Playground", [modKey, "↵"]],
+  ["Go to Overview, Library, Versions", ["G", "O / L / V"]], ["Go to Templates, Optimizer, Playground, Compare, Analytics", ["G", "T / I / P / C / A"]]
 ];
 
 function Shell() {
@@ -32,6 +34,7 @@ function Shell() {
   const seed = useRef<PromptSeed | null>(null);
   const [palette, setPalette] = useState(false);
   const [shortcuts, setShortcuts] = useState(false);
+  const [dataOpen, setDataOpen] = useState(false);
   const [status, setStatus] = useState<ApiStatus>({ state: "checking" });
 
   const refreshStatus = useCallback(() => {
@@ -44,7 +47,9 @@ function Shell() {
   }, [refreshStatus]);
   const models: ModelInfo[] = useMemo(() => {
     if (status.state !== "ready") return FALLBACK_MODELS;
-    const all = status.providers.flatMap(p => p.models);
+    // Models from providers with a key come first, so defaults never land on something that can't run.
+    const ordered = [...status.providers].sort((a, b) => Number(b.configured) - Number(a.configured));
+    const all = ordered.flatMap(p => p.models.map(m => ({ ...m, provider: p.id, providerName: p.name, configured: p.configured })));
     return all.length ? all : FALLBACK_MODELS;
   }, [status]);
 
@@ -81,7 +86,7 @@ function Shell() {
   const api = useMemo(() => ({
     route, navigate, status, refreshStatus, models,
     setDirty: (d: boolean) => { dirty.current = d; },
-    openPalette: () => setPalette(true), openShortcuts: () => setShortcuts(true),
+    openPalette: () => setPalette(true), openShortcuts: () => setShortcuts(true), openData: () => setDataOpen(true),
     newPrompt: (s?: PromptSeed) => { seed.current = s ?? null; if (route.name === "editor" && route.id === "new") setHandoff(h => h + 1); else navigate({ name: "editor", id: "new" }); },
     takeSeed: () => { const s = seed.current; seed.current = null; return s; },
     runInPlayground: (h: { text: string; promptId?: string; values?: Record<string, string> }) => {
@@ -127,15 +132,17 @@ function Shell() {
       case "versions": return <Versions promptId={route.id} />;
       case "templates": return <Templates />;
       case "analytics": return <Analytics />;
+      case "optimize": return <Optimizer promptId={route.id} />;
       default: return <Overview />;
     }
   })();
 
   return <AppCtx.Provider value={api}>
-    <a className="skip-link" href="#main">Skip to content</a>
+    <a className="skip-link" href="#main" onClick={e => { e.preventDefault(); const m = document.getElementById("main"); m?.focus(); m?.scrollIntoView(); }}>Skip to content</a>
     <FlightDeck />
-    <main id="main" className="main"><div className="page" key={key}>{page}</div></main>
+    <main id="main" className="main" tabIndex={-1}><div className="page" key={key}>{page}</div></main>
     <CommandPalette open={palette} onClose={() => setPalette(false)} />
+    <DataDialog open={dataOpen} onClose={() => setDataOpen(false)} />
     <Dialog open={shortcuts} onClose={() => setShortcuts(false)} title="Keyboard shortcuts" size="sm">
       <dl className="shortcut-list">{SHORTCUTS.map(([label, keys]) => <div key={label}><dt>{label}</dt><dd>{keys.map(k => <Kbd key={k}>{k}</Kbd>)}</dd></div>)}</dl>
     </Dialog>

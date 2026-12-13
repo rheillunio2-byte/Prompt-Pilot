@@ -1,23 +1,15 @@
 import "dotenv/config";
-import express from "express";
-import cors from "cors";
-import generateRouter from "./routes/generate.js";
-import statusRouter from "./routes/status.js";
+import { createApp } from "./app.js";
 
-const app = express();
 const port = Number(process.env.PORT || 3001);
-const clientOrigin = process.env.CLIENT_ORIGIN || "http://localhost:5173";
-
-app.disable("x-powered-by");
-app.use(cors({ origin: clientOrigin }));
-app.use(express.json({ limit: "1mb" }));
-
-app.get("/api/health", (_req, res) => {
-  res.json({ status: "ok", service: "PromptPilot API" });
+// Localhost by default. The API has no login: anyone who can reach it can use your provider keys,
+// so only set HOST=0.0.0.0 (or another address) behind something that authenticates people.
+const host = process.env.HOST || "127.0.0.1";
+const server = createApp().listen(port, host, () => {
+  console.log(`PromptPilot API listening on http://${host === "0.0.0.0" ? "localhost" : host}:${port}`);
+  if (host !== "127.0.0.1" && host !== "localhost" && host !== "::1") console.warn("Warning: the API is reachable from other machines and has no authentication.");
 });
-app.use("/api/status", statusRouter);
-app.use("/api/generate", generateRouter);
 
-app.listen(port, () => {
-  console.log(`PromptPilot API listening on http://localhost:${port}`);
-});
+// Log only that something failed, never the error object: it can contain request or provider details.
+process.on("unhandledRejection", () => { console.error("Unhandled promise rejection (details omitted)."); });
+for (const sig of ["SIGINT", "SIGTERM"] as const) process.on(sig, () => { server.close(() => process.exit(0)); setTimeout(() => process.exit(0), 3000).unref(); });

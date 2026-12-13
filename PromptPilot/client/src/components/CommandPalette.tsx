@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { BookOpen, Download, Keyboard, Layers3, Plus, Search, Terminal } from "lucide-react";
+import { BookOpen, Database, Download, Palette, Keyboard, Layers3, Plus, Search, Terminal } from "lucide-react";
 import { useApp } from "../lib/app";
 import { useWorkspace } from "../lib/workspace";
-import { TEMPLATES } from "../lib/templates";
+import { TEMPLATES, seedFromTemplate } from "../lib/templates";
+import { THEME_LABEL, getThemePref, setThemePref, type ThemePref } from "../lib/theme";
 import { NAV } from "./FlightDeck";
 import { Kbd, modKey } from "./ui";
 
@@ -22,6 +23,8 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
       { id: "new", group: "Actions", label: "New prompt", icon: <Plus size={15} />, keys: "n", run: go(() => app.newPrompt()) },
       { id: "play", group: "Actions", label: "Start a blank Playground run", icon: <Terminal size={15} />, run: go(() => app.runInPlayground({ text: "" })) },
       { id: "export", group: "Actions", label: "Export workspace backup", icon: <Download size={15} />, run: go(ws.exportBackup) },
+      ...(["light", "dark", "system"] as ThemePref[]).map(t => ({ id: `theme-${t}`, group: "Actions", label: `Theme: ${THEME_LABEL[t]}${getThemePref() === t ? " (current)" : ""}`, icon: <Palette size={15} />, run: go(() => setThemePref(t)) })),
+      { id: "data", group: "Actions", label: "Data & backup (import, restore, storage)", icon: <Database size={15} />, run: go(app.openData) },
       { id: "keys", group: "Actions", label: "Keyboard shortcuts", icon: <Keyboard size={15} />, keys: "?", run: go(app.openShortcuts) }
     ];
     const needle = q.trim().toLowerCase();
@@ -30,7 +33,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
     const prompts: Cmd[] = ws.prompts.filter(p => match(`${p.title} ${p.category} ${p.tags.join(" ")} ${p.body}`)).slice(0, 6)
       .map(p => ({ id: `p-${p.id}`, group: "Prompts", label: p.title, hint: p.category, icon: <BookOpen size={15} />, run: go(() => app.navigate({ name: "editor", id: p.id })) }));
     const templates: Cmd[] = TEMPLATES.filter(t => match(`${t.title} ${t.category} ${t.summary}`)).slice(0, 4)
-      .map(t => ({ id: `t-${t.id}`, group: "Templates", label: `Use template: ${t.title}`, hint: t.category, icon: <Layers3 size={15} />, run: go(() => app.newPrompt({ title: t.title, body: t.body, category: t.category === "Programming" ? "Programming" : t.category, tags: t.tags })) }));
+      .map(t => ({ id: `t-${t.id}`, group: "Templates", label: `Use template: ${t.title}`, hint: t.category, icon: <Layers3 size={15} />, run: go(() => app.newPrompt(seedFromTemplate(t))) }));
     return [...base.filter(c => match(c.label)), ...prompts, ...templates];
   }, [q, ws.prompts, app, ws.exportBackup, onClose]);
 
