@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { AlertTriangle, Check, Copy, SlidersHorizontal } from "lucide-react";
-import type { GenParams, Prompt, Snapshot, Usage } from "../types";
+import type { GenParams, ModelInfo, Prompt, Snapshot, Usage } from "../types";
+import { describeParams } from "../lib/models";
 import { versionsFor } from "../lib/workspace";
 import { formatDuration, formatTokens, wordCount } from "../lib/format";
 import type { RunState } from "../lib/useRun";
@@ -55,4 +56,26 @@ export function LibraryPicker({ prompts, snapshots, onPick, label = "Load from l
     const v = versionsFor(p.id, p, snapshots).find(x => x.key === key); if (v) onPick(v.body);
   }}><option value="">{prompts.length ? label : "Library is empty"}</option>
     {prompts.map(p => <optgroup key={p.id} label={p.title}>{versionsFor(p.id, p, snapshots).map(v => <option key={v.key} value={`${p.id}|${v.key}`}>{v.current ? `Current (v${v.number})` : `Version ${v.number}`}</option>)}</optgroup>)}</Select>;
+}
+
+/** Model picker grouped by provider. Models whose provider has no key are listed but disabled, so nothing looks connected when it isn't. */
+export function ModelSelect({ models, value, onChange, label = "Model" }: { models: ModelInfo[]; value: string; onChange: (id: string) => void; label?: string }) {
+  const groups = new Map<string, ModelInfo[]>();
+  models.forEach(m => groups.set(m.providerName ?? "", [...(groups.get(m.providerName ?? "") ?? []), m]));
+  const opt = (m: ModelInfo) => <option key={`${m.provider}:${m.id}`} value={m.id} disabled={m.configured === false}>{m.label}{m.configured === false ? " (key missing)" : ""}</option>;
+  return <Select aria-label={label} value={value} onChange={e => onChange(e.target.value)}>
+    {groups.size === 1 && groups.has("") ? models.map(opt) : [...groups.entries()].map(([name, list]) => <optgroup key={name} label={list[0]?.configured === false ? `${name} (not configured)` : name}>{list.map(opt)}</optgroup>)}
+  </Select>;
+}
+
+/** The exact settings a result was produced with, including anything the provider changed or ignored. */
+export function SettingsUsed({ model, provider, params, system, notes }: { model?: string; provider?: string; params?: GenParams; system?: string; notes?: string[] }) {
+  return <details className="settings-used"><summary>Settings used</summary>
+    <dl className="usage">
+      <div><dt>Model</dt><dd>{provider ? `${provider} / ` : ""}{model ?? "–"}</dd></div>
+      {describeParams(params).map(r => <div key={r.label}><dt>{r.label}</dt><dd>{r.value}</dd></div>)}
+      <div><dt>System instructions</dt><dd>{system?.trim() ? `${system.trim().length.toLocaleString("en-US")} characters` : "none"}</dd></div>
+    </dl>
+    {notes?.length ? <ul className="settings-notes">{notes.map(n => <li key={n}>{n}</li>)}</ul> : null}
+  </details>;
 }

@@ -31,10 +31,10 @@ export function PromptPreview({ text, className = "" }: { text: string; classNam
   return <pre className={`prompt-preview ${className}`}>{renderTokens(text)}</pre>;
 }
 
-export function VariableInputs({ names, values, onChange, missing = [] }: { names: string[]; values: Record<string, string>; onChange: (name: string, v: string) => void; missing?: string[] }) {
+export function VariableInputs({ names, values, onChange, missing = [], notes = {} }: { names: string[]; values: Record<string, string>; onChange: (name: string, v: string) => void; missing?: string[]; notes?: Record<string, string> }) {
   if (!names.length) return null;
   return <div className="var-grid">{names.map(n => <label key={n} className={`var-field ${missing.includes(n) ? "is-missing" : ""}`}>
     <span className="var-name">{`{{${n}}}`}</span>
-    <textarea rows={1} value={values[n] ?? ""} placeholder={`Value for ${n}`} onChange={e => onChange(n, e.target.value)} aria-invalid={missing.includes(n) || undefined} />
+    <textarea rows={1} value={values[n] ?? ""} placeholder={notes[n] || `Value for ${n}`} title={notes[n]} onChange={e => onChange(n, e.target.value)} aria-invalid={missing.includes(n) || undefined} />
   </label>)}</div>;
 }

@@ -1,11 +1,11 @@
 import { createContext, useContext } from "react";
 import type { ApiStatus, ModelInfo } from "../types";
 
-export type RouteName = "overview" | "library" | "editor" | "playground" | "compare" | "versions" | "templates" | "analytics";
+export type RouteName = "overview" | "library" | "editor" | "playground" | "compare" | "versions" | "templates" | "analytics" | "optimize";
 export type Route = { name: RouteName; id?: string };
-export type PromptSeed = { title: string; body: string; category: string; tags: string[] };
+export type PromptSeed = { title: string; body: string; category: string; tags: string[]; description?: string; variableNotes?: Record<string, string> };
 
-const NAMES: RouteName[] = ["overview", "library", "editor", "playground", "compare", "versions", "templates", "analytics"];
+const NAMES: RouteName[] = ["overview", "library", "editor", "playground", "compare", "versions", "templates", "analytics", "optimize"];
 export function parseHash(hash: string): Route {
   const [, name = "", id] = hash.replace(/^#/, "").split("/");
   return NAMES.includes(name as RouteName) ? { name: name as RouteName, id: id ? decodeURIComponent(id) : undefined } : { name: "overview" };
@@ -18,6 +18,7 @@ export type AppApi = {
   setDirty: (dirty: boolean) => void;
   openPalette: () => void;
   openShortcuts: () => void;
+  openData: () => void;
   status: ApiStatus;
   refreshStatus: () => void;
   models: ModelInfo[];
@@ -34,5 +35,5 @@ export function useApp(): AppApi {
 }
 
 /** Drafts for Playground and Compare Lab live in localStorage so work survives navigation and reloads. */
-export type PlayDraft = { text: string; model: string; params: import("../types").GenParams; values: Record<string, string>; promptId?: string; lastRunId?: string };
-export type CompareDraft = { base: string; a: string; b: string; modelA: string; modelB: string; paramsA: import("../types").GenParams; paramsB: import("../types").GenParams; values: Record<string, string> };
+export type PlayDraft = { text: string; model: string; system?: string; params: import("../types").GenParams; values: Record<string, string>; promptId?: string; lastRunId?: string };
+export type CompareDraft = { mode?: "shared" | "separate"; sysA?: string; sysB?: string; base: string; a: string; b: string; modelA: string; modelB: string; paramsA: import("../types").GenParams; paramsB: import("../types").GenParams; values: Record<string, string> };

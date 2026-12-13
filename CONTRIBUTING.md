@@ -99,8 +99,10 @@ Replace `YOUR-USERNAME` with your GitHub username.
 ## Step 3: Enter the Project Directory
 
 ```bash
-cd Prompt-Pilot
+cd Prompt-Pilot/PromptPilot
 ```
+
+The application lives in the `PromptPilot/` folder. Run every `npm` command from there.
 
 ## Step 4: Install Dependencies
 
@@ -146,6 +148,20 @@ npm.cmd run dev
 ```
 
 Open the local URL displayed in your terminal to access PromptPilot.
+
+## Running the Checks
+
+Before opening a pull request, run these from `PromptPilot/`:
+
+```bash
+npm run typecheck   # strict TypeScript, client and server
+npm test            # unit and API tests (Vitest)
+npm run build
+npx playwright install chromium   # once
+npm run test:e2e    # browser tests, including accessibility scans
+```
+
+The browser tests use a fake AI provider and fake keys. Add tests with your change: pure logic in `client/src/lib` gets a unit test in `client/test`, server behavior gets a test in `server/test`, and user-visible flows get a Playwright test in `e2e`. If you change the stored data format, follow "Schema upgrades" in `PromptPilot/docs/ARCHITECTURE.md`. If you add an AI provider, follow "Adding a provider" there.
 
 ## Step 7: Create a Branch
 
